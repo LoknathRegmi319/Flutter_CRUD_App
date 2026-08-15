@@ -46,7 +46,7 @@ class PostDetailScreen extends StatelessWidget {
                         Chip(
                           label: Text('User ${post.userId}'),
                           avatar: const Icon(Icons.person_outline, size: 16),
-                          backgroundColor: AppTheme.primary.withOpacity(0.1),
+                          backgroundColor: AppTheme.primary.withValues(alpha: 0.1),
                           labelStyle:
                               const TextStyle(color: AppTheme.primary, fontSize: 12),
                         ),
@@ -109,7 +109,7 @@ class PostDetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             // ── API info card ─────────────────────────────────────────────────
             Card(
-              color: AppTheme.primary.withOpacity(0.05),
+              color: AppTheme.primary.withValues(alpha: 0.05),
               elevation: 0,
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -132,7 +132,7 @@ class PostDetailScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppTheme.primary.withOpacity(0.3)),
+                        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
                       ),
                       child: Text(
                         'GET /posts/${post.id}',

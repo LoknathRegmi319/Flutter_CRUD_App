@@ -93,14 +93,12 @@ class _PostFormScreenState extends State<PostFormScreen> {
               // ── API badge ─────────────────────────────────────────────────
               _ApiBadge(
                 method: _isEditing ? 'PUT' : 'POST',
-                endpoint: _isEditing
-                    ? '/posts/${widget.post!.id}'
-                    : '/posts',
+                endpoint: _isEditing ? '/posts/${widget.post!.id}' : '/posts',
               ),
               const SizedBox(height: 24),
 
               // ── User ID ───────────────────────────────────────────────────
-              _FormLabel(label: 'User ID'),
+              const _FormLabel(label: 'User ID'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _userIdController,
@@ -118,7 +116,7 @@ class _PostFormScreenState extends State<PostFormScreen> {
               const SizedBox(height: 20),
 
               // ── Title ─────────────────────────────────────────────────────
-              _FormLabel(label: 'Title'),
+              const _FormLabel(label: 'Title'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _titleController,
@@ -136,7 +134,7 @@ class _PostFormScreenState extends State<PostFormScreen> {
               const SizedBox(height: 20),
 
               // ── Body ──────────────────────────────────────────────────────
-              _FormLabel(label: 'Body'),
+              const _FormLabel(label: 'Body'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _bodyController,
@@ -172,7 +170,9 @@ class _PostFormScreenState extends State<PostFormScreen> {
                             strokeWidth: 2,
                           ),
                         )
-                      : Icon(_isEditing ? Icons.save_outlined : Icons.send_outlined),
+                      : Icon(_isEditing
+                          ? Icons.save_outlined
+                          : Icons.send_outlined),
                   label: Text(_isLoading
                       ? 'Saving…'
                       : _isEditing
@@ -235,9 +235,9 @@ class _ApiBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: _color.withOpacity(0.08),
+        color: _color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: _color.withOpacity(0.3)),
+        border: Border.all(color: _color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -262,7 +262,7 @@ class _ApiBadge extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'monospace',
               fontSize: 12,
-              color: _color.withOpacity(0.8),
+              color: _color.withValues(alpha: 0.8),
               fontWeight: FontWeight.w600,
             ),
           ),

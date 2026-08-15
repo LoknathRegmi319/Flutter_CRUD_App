@@ -107,10 +107,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('📋 Posts'),
+        backgroundColor: AppTheme.primary,
+        title: const Text(
+          '📋 Posts',
+          style: TextStyle(color: Colors.white),
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh, color: AppTheme.cardBg),
             tooltip: 'Refresh',
             onPressed: () => setState(() => _loadPosts()),
           ),
@@ -172,7 +176,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (_) => PostDetailScreen(post: _posts[i])),
+                        builder: (_) => PostDetailScreen(post: _posts[i]),
+                      ),
                     ),
                     onEdit: () => _navigateToEdit(_posts[i]),
                     onDelete: () => _confirmDelete(_posts[i]),
@@ -185,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _navigateToCreate,
-        backgroundColor: AppTheme.accent,
+        backgroundColor: AppTheme.primaryDark.withValues(alpha: 0.7),
         icon: const Icon(Icons.add, color: Colors.white),
         label: const Text('New Post',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
@@ -201,31 +206,38 @@ class _HeaderBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppTheme.primary, AppTheme.primaryDark],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.cloud_done_outlined, color: Colors.white70, size: 20),
-          const SizedBox(width: 10),
-          Text(
-            '$count posts from JSONPlaceholder API',
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w500,
-              fontSize: 13,
-            ),
+        width: double.infinity,
+        margin: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [AppTheme.primary, AppTheme.primaryDark],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
           ),
-        ],
-      ),
-    );
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.cloud_done_outlined,
+              color: Colors.white70,
+              size: 20,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                '$count posts from JSONPlaceholder API',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12,
+                ),
+              ),
+            )
+          ],
+        ));
   }
 }
